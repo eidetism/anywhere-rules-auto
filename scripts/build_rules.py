@@ -33,10 +33,7 @@ URLS = {
     "aw_reject.arrs": "https://raw.githubusercontent.com/chikacya/anywhere-rules/main/rules/common/Reject.arrs",
     "aw_ads.arrs": "https://raw.githubusercontent.com/chikacya/anywhere-rules/main/rules/common/Ads_AWAvenue.arrs",
     "aw_ai.arrs": "https://raw.githubusercontent.com/chikacya/anywhere-rules/main/rules/common/AI.arrs",
-    "aw_lan.arrs": "https://raw.githubusercontent.com/chikacya/anywhere-rules/main/rules/common/Lan.arrs",
-    "aw_telegram.arrs": "https://raw.githubusercontent.com/chikacya/anywhere-rules/main/rules/common/Telegram.arrs",
     "adguard_dns.txt": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
-    "tg_cidr.txt": "https://core.telegram.org/resources/cidr.txt",
     "ru_v4.cidr": "https://www.ipdeny.com/ipblocks/data/aggregated/ru-aggregated.zone",
     "ru_v6.cidr": "https://www.ipdeny.com/ipv6/ipaddresses/aggregated/ru-aggregated.zone",
 }
@@ -457,82 +454,6 @@ def build_ru_direct(cache_dir: Path | None, stamp: str) -> None:
     print(f"[ru-direct.arrs] {total} rules -> {out}")
 
 
-def build_lan(cache_dir: Path | None, stamp: str) -> None:
-    s, k, c = parse_arrs(fetch_text("aw_lan.arrs", cache_dir))
-    s.update(["local", "lan", "localhost", "home.arpa", "localdomain"])
-    c.update(
-        [
-            "10.0.0.0/8",
-            "100.64.0.0/10",
-            "127.0.0.0/8",
-            "169.254.0.0/16",
-            "172.16.0.0/12",
-            "192.168.0.0/16",
-            "::1/128",
-            "fc00::/7",
-            "fe80::/10",
-        ]
-    )
-    v4, v6 = collapse_cidrs(c)
-
-    out, total = write_arrs(
-        filename="lan.arrs",
-        name="LAN",
-        routing=1,
-        icon_name="lan",
-        comments=[
-            f"Local Network & Private Addresses - Direct (updated {stamp})",
-            "RFC1918 / RFC6598 / IPv6 ULA & link-local + local mDNS domains",
-        ],
-        keywords=k,
-        suffixes=collapse_subdomains(s),
-        v4=v4,
-        v6=v6,
-    )
-    print(f"[lan.arrs] {total} rules -> {out}")
-
-
-def build_telegram(cache_dir: Path | None, stamp: str) -> None:
-    s, k, c = parse_arrs(fetch_text("aw_telegram.arrs", cache_dir))
-    c.update(fetch_text("tg_cidr.txt", cache_dir).splitlines())
-    s.update(
-        [
-            "t.me",
-            "telegram.org",
-            "telegram.me",
-            "tdesktop.com",
-            "telegra.ph",
-            "telesco.pe",
-            "tg.dev",
-            "tx.me",
-            "cdn-telegram.org",
-            "comments.app",
-            "contest.com",
-            "fragment.com",
-            "graph.org",
-            "quiz.directory",
-            "stel.com",
-        ]
-    )
-    v4, v6 = collapse_cidrs(c)
-
-    out, total = write_arrs(
-        filename="telegram.arrs",
-        name="Telegram",
-        routing=0,
-        icon_name="telegram",
-        comments=[
-            f"Telegram Domains & Official DC IP Ranges (updated {stamp})",
-            "IP source: core.telegram.org/resources/cidr.txt + anywhere-rules/Telegram.arrs",
-        ],
-        keywords=k,
-        suffixes=collapse_subdomains(s),
-        v4=v4,
-        v6=v6,
-    )
-    print(f"[telegram.arrs] {total} rules -> {out}")
-
-
 def build_ai(cache_dir: Path | None, stamp: str) -> None:
     s, k, c = parse_arrs(fetch_text("aw_ai.arrs", cache_dir))
     s.update(AI_EXTRA_SUFFIXES)
@@ -569,8 +490,6 @@ def main() -> int:
     build_google(args.cache_dir, stamp)
     build_adblock(args.cache_dir, stamp)
     build_ru_direct(args.cache_dir, stamp)
-    build_lan(args.cache_dir, stamp)
-    build_telegram(args.cache_dir, stamp)
     build_ai(args.cache_dir, stamp)
     return 0
 
