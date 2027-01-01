@@ -1,4 +1,4 @@
-# AdBlock & Anti-Tracking (updated 2026-12-31 11:46 UTC)
+# AdBlock & Anti-Tracking (updated 2027-01-01 11:59 UTC)
 # Sources: anywhere-rules (Reject + AWAvenue Ads) + AdGuard DNS Filter (RU + Global Mobile Ads)
 # Deduplicated and subdomain-collapsed for minimal mobile RAM/CPU usage
 name = AdBlock
