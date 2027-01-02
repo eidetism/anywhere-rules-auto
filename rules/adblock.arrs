@@ -1,4 +1,4 @@
-# AdBlock & Anti-Tracking (updated 2027-01-01 11:59 UTC)
+# AdBlock & Anti-Tracking (updated 2027-01-02 10:58 UTC)
 # Sources: anywhere-rules (Reject + AWAvenue Ads) + AdGuard DNS Filter (RU + Global Mobile Ads)
 # Deduplicated and subdomain-collapsed for minimal mobile RAM/CPU usage
 name = AdBlock
@@ -13,7 +13,7 @@ routing = 2
 3, stsdk.vivo.com.cn
 3, stsdk.vivoglobal.com
 
-# Domain Suffixes (9728)
+# Domain Suffixes (9729)
 2, 003store.com
 2, 007bq3y7e5.com
 2, 00k456wyh.com
@@ -4753,6 +4753,7 @@ routing = 2
 2, kfjbitxzlhijfcenxejc.top
 2, kgaviuu42.com
 2, kgdp030vm1.com
+2, kghicvk.com
 2, kgihdv57il.com
 2, kgmobilestat.kugou.com
 2, kgmobilestatbak.kugou.com
